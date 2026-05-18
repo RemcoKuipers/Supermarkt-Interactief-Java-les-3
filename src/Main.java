@@ -1,3 +1,7 @@
+import java.util.Scanner;
+import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
 
 
 void main() {
@@ -14,6 +18,7 @@ void main() {
     Product pizzaTuna = new Product("Pizza tuna", 4, 4.95);
     Product pizzaMozzarella = new Product("Pizza mozzarella", 4, 3.50);
     Customer customer = new Customer("Customer");
+    Scanner scanner = new Scanner(System.in);
 
     List<Product> productsHalbertEijn = new ArrayList<>(
             List.of(bread, cheese, fruit, toiletPaper));
@@ -34,22 +39,77 @@ void main() {
 
 
     HashMap<String, SuperMarket> superMarkets = new HashMap<>();
-    superMarkets.put("HalbertEijn", HalbertEijn);
-    superMarkets.put("Dumbo", dumbo);
-    superMarkets.put("Caldi", Caldi);
+    superMarkets.put("halbert eijn", HalbertEijn);
+    superMarkets.put("dumbo", dumbo);
+    superMarkets.put("caldi", Caldi);
 
-    String name = IO.readln("Which product do you want to buy?");
-    int amount = Integer.parseInt(IO.readln("How many do you want to buy?"));
+    while (true) {
+        System.out.println("\nWhat do you want to do?");
+        System.out.println("1 - Pick a supermarket");
+        System.out.println("2 - buy a product");
+        System.out.println("3 - restock a product");
+        System.out.println("4 - exit");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
 
+        switch (choice) {
+            case 1:
+                System.out.println("Which supermarket do you want to go?");
+                System.out.println("Pick one of the following:");
+                System.out.println("- Halbert Eijn");
+                System.out.println("- Dumbo");
+                System.out.println("- Caldi");
 
-    customer.buyItem(name, amount);
-    customer.goToSupermarket(superMarket);
-    customer.buyItem(name, amount);
+                String superMarketChoice = scanner.nextLine().toLowerCase();
 
-//        Dit kan ook
-    customer.buyItem("cheese", 2);
+                SuperMarket chosenSuperMarket = superMarkets.get(superMarketChoice);
 
-//        Deze moeten foutmeldingen geven
-    customer.buyItem("fruit", 200);
-    customer.buyItem("beer", 24);
+                customer.goToSupermarket(chosenSuperMarket);
+                break;
+
+            case 2:
+                if (customer.superMarket == null) {
+                    System.out.println("Pick a supermarket first.");
+                    break;
+                }
+                System.out.println("Which product do you want to buy from " + customer.superMarket.name + "?");
+                String productName = scanner.nextLine();
+                System.out.println("How many do you want to buy?");
+                int amount = scanner.nextInt();
+                scanner.nextLine();
+                customer.buyItem(productName, amount);
+                break;
+
+            case 3:
+                System.out.println("Which supermarket do you want to restock?");
+                System.out.println("Pick one of the following:");
+                System.out.println("- Halber Eijn");
+                System.out.println("- Dumbo");
+                System.out.println("- Caldi");
+
+                superMarketChoice = scanner.nextLine().toLowerCase();
+
+                SuperMarket restockSuperMarket = superMarkets.get(superMarketChoice);
+                System.out.println("Which product do you want to restock in " + restockSuperMarket.name + "?");
+
+                String restockProducts = scanner.nextLine();
+
+                System.out.println("How many do you want to add?");
+
+                int restockAmount = scanner.nextInt();
+                scanner.nextLine();
+
+                restockSuperMarket.restockItem(restockProducts, restockAmount);
+                break;
+
+            case 4:
+                System.out.println("See you next time!");
+                return;
+
+            default:
+                System.out.println("Invalid input.");
+                break;
+        }
+    }
 }
+
