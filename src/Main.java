@@ -5,7 +5,6 @@ void main() {
     Product cheese = new Product("Cheese", 4, 3.0);
     Product fruit = new Product("Fruit", 4, 2.0);
     Product toiletPaper = new Product("Toilet paper", 4, 2.5);
-    SuperMarket superMarket = new SuperMarket(bread, fruit, toiletPaper, cheese);
     Product wine = new Product("Wine", 4, 6.50);
     Product wodka = new Product("Wodka", 4, 10.95);
     Product whiskey = new Product("whiskey", 4, 12.95);
