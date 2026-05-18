@@ -1,7 +1,7 @@
 
 
 void main() {
-    Product bread = new Product("Bread",4, 1.0);
+    Product bread = new Product("Bread", 4, 1.0);
     Product cheese = new Product("Cheese", 4, 3.0);
     Product fruit = new Product("Fruit", 4, 2.0);
     Product toiletPaper = new Product("Toilet paper", 4, 2.5);
@@ -26,12 +26,20 @@ void main() {
             List.of(pizzaMargarita, pizzaBolognese, pizzaTuna, pizzaMozzarella)
     );
 
+    SuperMarket HalbertEijn = new SuperMarket("Halbert Eijn", productsHalbertEijn);
+
+    SuperMarket dumbo = new SuperMarket("Dumbo", productsDumbo);
+
+    SuperMarket Caldi = new SuperMarket("Caldi", productsCaldi);
 
 
+    HashMap<String, SuperMarket> superMarkets = new HashMap<>();
+    superMarkets.put("HalbertEijn", HalbertEijn);
+    superMarkets.put("Dumbo", dumbo);
+    superMarkets.put("Caldi", Caldi);
 
     String name = IO.readln("Which product do you want to buy?");
     int amount = Integer.parseInt(IO.readln("How many do you want to buy?"));
-
 
 
     customer.buyItem(name, amount);
