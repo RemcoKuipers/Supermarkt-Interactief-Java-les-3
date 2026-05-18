@@ -24,5 +24,18 @@ public class SuperMarket {
         }
     }
 
+    public void restockItem(String productName, int amount) {
+        for (Product product : this.products) {
+            if (product.name.equalsIgnoreCase(productName)) {
+
+                product.amount += amount;
+
+                System.out.println(product.name + " restocked with " + amount);
+
+                return;
+            }
+        }
+        System.out.println(name + " does not sell " + productName);
+    }
 
 }
